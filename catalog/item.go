@@ -313,3 +313,4 @@ type RealMoneyPrices struct {
 	// SteamPrices is the price map for Steam, keyed by currency code.
 	SteamPrices map[string]int
 }
+

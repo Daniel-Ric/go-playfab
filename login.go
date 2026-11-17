@@ -120,3 +120,4 @@ func (r *LoginResult) Valid() bool {
 type LoginInfo struct {
 	// TODO: Add more fields when it is actually required
 }
+

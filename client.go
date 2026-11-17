@@ -246,3 +246,4 @@ func (c ClientConfig) login(t title.Title) LoginRequest {
 		CreateAccount: c.CreateAccount,
 	}
 }
+

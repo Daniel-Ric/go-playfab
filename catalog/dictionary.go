@@ -59,3 +59,4 @@ func (d *Dictionary[T]) UnmarshalJSON(b []byte) error {
 	}
 	return nil
 }
+

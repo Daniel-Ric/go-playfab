@@ -130,3 +130,4 @@ func Apply(req *http.Request, opts []RequestOption) error {
 	}
 	return nil
 }
+

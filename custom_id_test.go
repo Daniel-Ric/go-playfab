@@ -2,6 +2,8 @@ package playfab
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"io"
@@ -78,6 +80,16 @@ func TestCustomIDIdentityProviderLogin(t *testing.T) {
 		var got map[string]any
 		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			b, _ := io.ReadAll(r.Body)
+			// The current API signs the body instead of sending PlayerSecret as
+			// JSON. Verify the signature against the actual transmitted bytes.
+			timestamp := r.Header.Get("X-PlayFab-Timestamp")
+			if timestamp == "" {
+				t.Error("missing signature timestamp")
+			}
+			hash := sha256.Sum256(append(append([]byte{}, b...), []byte("."+timestamp+".top-secret")...))
+			if r.Header.Get("X-PlayFab-Signature") != base64.StdEncoding.EncodeToString(hash[:]) {
+				t.Error("incorrect request signature")
+			}
 			if err := json.Unmarshal(b, &got); err != nil {
 				t.Errorf("decode request body: %v", err)
 			}
@@ -95,8 +107,8 @@ func TestCustomIDIdentityProviderLogin(t *testing.T) {
 		if !result.Valid() {
 			t.Fatal("result is not valid")
 		}
-		if got["PlayerSecret"] != "top-secret" {
-			t.Errorf("PlayerSecret = %v, want top-secret", got["PlayerSecret"])
+		if _, ok := got["PlayerSecret"]; ok {
+			t.Error("signing secret must not be sent in the unencrypted JSON body")
 		}
 	})
 
