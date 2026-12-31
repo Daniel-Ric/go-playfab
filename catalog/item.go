@@ -20,6 +20,8 @@ type Item struct {
 	// Contents is the set of content/files associated with this item.
 	// Up to 100 files can be added to an item.
 	Contents []Content
+	// CreatorEntityKey is the entity key identifying the creator of this catalog item.
+	CreatorEntityKey entity.Key
 	// CreatorEntity is the entity key identifying the creator of this catalog item.
 	CreatorEntity entity.Key
 	// DeepLinks is the set of platform-specific deep links for this item.
@@ -220,7 +222,7 @@ type Price struct {
 	UnitAmount int
 	// UnitDurationInSeconds is the per-unit duration this price allows the player to purchase.
 	// The maximum duration is 100 years.
-	UnitDurationInSeconds int
+	UnitDurationInSeconds float32
 }
 
 // PriceAmount represents a single currency component of a price.
